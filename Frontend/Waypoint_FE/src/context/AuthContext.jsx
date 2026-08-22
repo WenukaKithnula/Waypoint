@@ -23,7 +23,11 @@ export function AuthProvider({ children }) {
   }, []);
 
   function signUp(email, password) {
-    return supabase.auth.signUp({ email, password });
+    return supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: window.location.origin },
+    });
   }
 
   function signIn(email, password) {
