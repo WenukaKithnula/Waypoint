@@ -2,6 +2,54 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
+const styles = {
+  form: {
+    width: 360,
+    maxWidth: "100%",
+    margin: "80px auto",
+    padding: 32,
+    boxSizing: "border-box",
+    border: "1px solid var(--border)",
+    borderRadius: 8,
+    display: "flex",
+    flexDirection: "column",
+    gap: 12,
+    textAlign: "left",
+  },
+  heading: {
+    fontSize: 28,
+    margin: "0 0 8px",
+    textAlign: "center",
+  },
+  input: {
+    font: "inherit",
+    padding: "10px 12px",
+    border: "1px solid var(--border)",
+    borderRadius: 6,
+    background: "var(--bg)",
+    color: "var(--text-h)",
+  },
+  button: {
+    font: "inherit",
+    padding: "10px 12px",
+    marginTop: 4,
+    border: "none",
+    borderRadius: 6,
+    background: "var(--accent)",
+    color: "#fff",
+    cursor: "pointer",
+  },
+  error: {
+    color: "#d92d20",
+    fontSize: 14,
+    textAlign: "center",
+  },
+  footer: {
+    textAlign: "center",
+    fontSize: 14,
+  },
+};
+
 export default function Signup() {
   const { signUp } = useAuth();
   const navigate = useNavigate();
@@ -35,16 +83,21 @@ export default function Signup() {
   }
 
   if (checkEmail) {
-    return <p>Check your email to confirm your account, then log in.</p>;
+    return (
+      <div style={styles.form}>
+        <p>Check your email to confirm your account, then log in.</p>
+      </div>
+    );
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Sign up</h1>
+    <form style={styles.form} onSubmit={handleSubmit}>
+      <h1 style={styles.heading}>Sign up</h1>
 
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert" style={styles.error}>{error}</p>}
 
       <input
+        style={styles.input}
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
@@ -53,6 +106,7 @@ export default function Signup() {
         required
       />
       <input
+        style={styles.input}
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
@@ -60,11 +114,11 @@ export default function Signup() {
         autoComplete="new-password"
         required
       />
-      <button type="submit" disabled={submitting}>
+      <button style={styles.button} type="submit" disabled={submitting}>
         {submitting ? "Signing up..." : "Sign up"}
       </button>
 
-      <p>
+      <p style={styles.footer}>
         Already have an account? <Link to="/login">Log in</Link>
       </p>
     </form>
