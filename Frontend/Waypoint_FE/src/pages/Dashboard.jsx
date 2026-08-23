@@ -6,7 +6,7 @@ import heroImg from '../assets/hero.png'
 import { useAuth } from '../hooks/useAuth'
 import '../App.css'
 
-export default function Home() {
+export default function Dashboard() {
   const [count, setCount] = useState(0)
   const { signOut } = useAuth()
 

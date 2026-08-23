@@ -76,7 +76,7 @@ export default function Signup() {
 
     // If email confirmation is required, Supabase returns no session yet.
     if (data.session) {
-      navigate("/");
+      navigate("/dashboard");
     } else {
       setCheckEmail(true);
     }
