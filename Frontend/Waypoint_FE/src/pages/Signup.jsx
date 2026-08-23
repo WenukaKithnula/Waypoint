@@ -121,6 +121,9 @@ export default function Signup() {
       <p style={styles.footer}>
         Already have an account? <Link to="/login">Log in</Link>
       </p>
+      <p>
+        back to Home page <Link to="/">Home Page</Link>
+      </p>
     </form>
   );
 }

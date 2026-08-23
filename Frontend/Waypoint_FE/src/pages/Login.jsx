@@ -107,6 +107,9 @@ export default function Login() {
       <p style={styles.footer}>
         Don't have an account? <Link to="/signup">Sign up</Link>
       </p>
+       <p>
+        back to Home page <Link to="/">Home Page</Link>
+      </p>
     </form>
   );
 }
