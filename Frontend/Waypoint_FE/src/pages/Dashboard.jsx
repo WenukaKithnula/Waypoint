@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom'
 import reactLogo from '../assets/react.svg'
 import viteLogo from '../assets/vite.svg'
 import heroImg from '../assets/hero.png'
+import { useAuth } from '../hooks/useAuth'
 import '../App.css'
 
-export default function Home() {
+export default function Dashboard() {
   const [count, setCount] = useState(0)
+  const { signOut } = useAuth()
 
   return (
     <>
@@ -16,6 +18,9 @@ export default function Home() {
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
+        <button type="button" onClick={() => signOut()}>
+          Log out
+        </button>
         <div>
           <h1>Get started</h1>
           <p>
